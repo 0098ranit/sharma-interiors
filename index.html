@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya Sharma Interiors</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --charcoal: #2A2A2A;
+    --gold: #B8975A;
+    --muted: #8A8278;
+    --light-border: #E2DAD0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--warm-white); color: var(--charcoal); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(250,247,242,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--light-border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em; color: var(--charcoal); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--charcoal); color: var(--warm-white); padding: 0.6rem 1.5rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: background 0.3s; }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 5rem; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 8% 6% 8% 8%; }
+  .hero-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; color: var(--charcoal); }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-desc { font-size: 0.95rem; line-height: 1.8; color: var(--muted); max-width: 400px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--charcoal); color: var(--warm-white); padding: 0.9rem 2rem; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'Jost', sans-serif; border: none; cursor: pointer; }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-wa { background: transparent; color: var(--charcoal); padding: 0.9rem 2rem; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--light-border); transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+  .btn-wa:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-right { background: var(--cream); position: relative; overflow: hidden; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #E8E0D5 0%, #D4C9BA 50%, #C5B9A8 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; min-height: 500px; }
+  .hero-img-placeholder span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--muted); font-style: italic; }
+  .hero-stat { position: absolute; bottom: 3rem; left: -2rem; background: var(--warm-white); padding: 1.5rem 2rem; border-left: 3px solid var(--gold); }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--charcoal); }
+  .hero-stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* SERVICES */
+  .services { padding: 8rem 8%; background: var(--warm-white); }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card { background: var(--cream); padding: 3rem 2.5rem; transition: background 0.3s; }
+  .service-card:hover { background: var(--charcoal); color: var(--warm-white); }
+  .service-card:hover .service-num, .service-card:hover .service-desc { color: rgba(255,255,255,0.5); }
+  .service-card:hover .service-title { color: var(--warm-white); }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--gold); margin-bottom: 2rem; display: block; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem; transition: color 0.3s; }
+  .service-desc { font-size: 0.85rem; line-height: 1.8; color: var(--muted); transition: color 0.3s; }
+
+  /* PORTFOLIO */
+  .portfolio { padding: 8rem 8%; background: var(--cream); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 1rem; margin-top: 4rem; }
+  .portfolio-item { position: relative; overflow: hidden; cursor: pointer; }
+  .portfolio-item:first-child { grid-column: span 2; }
+  .portfolio-img-placeholder { background: linear-gradient(135deg, #D4C9BA, #C0B49F); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--muted); aspect-ratio: 4/3; font-size: 1rem; transition: transform 0.5s; }
+  .portfolio-item:first-child .portfolio-img-placeholder { aspect-ratio: 16/9; }
+  .portfolio-item:hover .portfolio-img-placeholder { transform: scale(1.05); }
+  .portfolio-overlay { position: absolute; inset: 0; background: rgba(42,42,42,0); display: flex; align-items: flex-end; padding: 1.5rem; transition: background 0.3s; }
+  .portfolio-item:hover .portfolio-overlay { background: rgba(42,42,42,0.6); }
+  .portfolio-info { opacity: 0; transform: translateY(10px); transition: all 0.3s; }
+  .portfolio-item:hover .portfolio-info { opacity: 1; transform: translateY(0); }
+  .portfolio-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: white; font-weight: 400; }
+  .portfolio-info span { font-size: 0.75rem; color: rgba(255,255,255,0.7); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ABOUT */
+  .about { padding: 8rem 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; background: var(--warm-white); }
+  .about-img-wrap { position: relative; }
+  .about-img-placeholder { background: linear-gradient(135deg, #E8E0D5, #C5B9A8); aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--muted); font-size: 1rem; }
+  .about-accent { position: absolute; bottom: -2rem; right: -2rem; width: 60%; aspect-ratio: 1; background: var(--cream); border: 1px solid var(--light-border); z-index: -1; }
+  .about-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; }
+  .about-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; }
+  .about-text { font-size: 0.9rem; line-height: 1.9; color: var(--muted); margin-bottom: 1rem; }
+  .about-stats { display: flex; gap: 3rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--light-border); }
+  .about-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--charcoal); display: block; }
+  .about-stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* CONTACT */
+  .contact { padding: 8rem 8%; background: var(--charcoal); color: var(--warm-white); text-align: center; }
+  .contact-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; }
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+  .contact-title em { font-style: italic; color: var(--gold); }
+  .contact-desc { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.5); max-width: 480px; margin: 0 auto 3rem; }
+  .contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-wa-large { background: #25D366; color: white; padding: 1rem 2.5rem; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 0.75rem; transition: opacity 0.3s; font-family: 'Jost', sans-serif; }
+  .btn-wa-large:hover { opacity: 0.85; }
+  .btn-call { background: transparent; color: var(--warm-white); padding: 1rem 2.5rem; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 0.75rem; transition: border-color 0.3s; font-family: 'Jost', sans-serif; }
+  .btn-call:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-info { display: flex; justify-content: center; gap: 4rem; padding-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+  .contact-info-item { text-align: center; }
+  .contact-info-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); display: block; margin-bottom: 0.5rem; }
+  .contact-info-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--warm-white); }
+
+  /* FOOTER */
+  footer { background: #1E1E1E; padding: 2rem 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.5); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .hero-stat { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child { grid-column: span 1; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.35s; }
+  .hero-btns { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+  <a href="#" class="nav-logo">Priya Sharma Interiors</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919876543210?text=Hi%20Priya%20ji%2C%20interior%20design%20ke%20liye%20baat%20karni%20thi" class="nav-cta" target="_blank">Book Consultation</a>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Interior Design Studio — Kolkata</span>
+    <h1 class="hero-title">Spaces that<br><em>tell your</em><br>story</h1>
+    <p class="hero-desc">We transform ordinary spaces into extraordinary living experiences. From concept to completion, every detail is crafted with intention.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">View Our Work</a>
+      <a href="https://wa.me/919876543210?text=Hi%20Priya%20ji%2C%20interior%20design%20ke%20liye%20baat%20karni%20thi" class="btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Karo
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <!-- YAHAN APNI BEST PROJECT KI IMAGE DAALO -->
+      <!-- <img src="your-hero-image.jpg" class="hero-img" alt="Interior Design"> -->
+      <span>Your best project photo here</span>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">150+</div>
+      <div class="hero-stat-label">Projects Completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Our Design<br>Services</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <h3 class="service-title">Residential Design</h3>
+      <p class="service-desc">Complete home interiors — living room, bedroom, kitchen, bathrooms. From new homes to renovations, we handle it all.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3 class="service-title">Commercial Spaces</h3>
+      <p class="service-desc">Offices, showrooms, restaurants and retail spaces designed to impress clients and inspire your team.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3 class="service-title">3D Visualization</h3>
+      <p class="service-desc">See your space before it's built. Photorealistic 3D renders so you know exactly what to expect.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <h3 class="service-title">Modular Kitchen</h3>
+      <p class="service-desc">Custom modular kitchens designed around your cooking style, storage needs and aesthetic vision.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <h3 class="service-title">False Ceiling & Lighting</h3>
+      <p class="service-desc">Transform any room with creative ceiling designs and perfectly layered lighting plans.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <h3 class="service-title">Vastu Consultation</h3>
+      <p class="service-desc">Beautiful design that also respects Vastu principles — for homes that feel as good as they look.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PORTFOLIO ========== -->
+<section class="portfolio" id="portfolio">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Our Work</span>
+      <h2 class="section-title">Recent<br>Projects</h2>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="portfolio-img-placeholder">Featured Project Photo</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <h3>Modern 3BHK — Salt Lake</h3>
+          <span>Residential · 2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img-placeholder">Project Photo</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <h3>Corporate Office — Park Street</h3>
+          <span>Commercial · 2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img-placeholder">Project Photo</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <h3>Luxury Villa — Rajarhat</h3>
+          <span>Residential · 2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img-placeholder">Project Photo</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <h3>Restaurant Interior — New Town</h3>
+          <span>Commercial · 2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-img-placeholder">Project Photo</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <h3>Modular Kitchen — Ballygunge</h3>
+          <span>Kitchen · 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <div class="about-img-placeholder">
+      <!-- Designer ki photo yahan -->
+      Designer Photo Here
+    </div>
+    <div class="about-accent"></div>
+  </div>
+  <div class="about-content">
+    <span class="about-tag">About Us</span>
+    <h2 class="about-title">Designing with purpose, crafting with care</h2>
+    <p class="about-text">With over 8 years of experience in interior design, we bring a unique blend of contemporary aesthetics and functional thinking to every project.</p>
+    <p class="about-text">Based in Kolkata, we've worked on homes, offices, restaurants and retail spaces across West Bengal — always delivering spaces our clients love to live and work in.</p>
+    <div class="about-stats">
+      <div>
+        <span class="about-stat-num">150+</span>
+        <span class="about-stat-label">Projects Done</span>
+      </div>
+      <div>
+        <span class="about-stat-num">8+</span>
+        <span class="about-stat-label">Years Experience</span>
+      </div>
+      <div>
+        <span class="about-stat-num">100%</span>
+        <span class="about-stat-label">Happy Clients</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <span class="contact-tag">Get In Touch</span>
+  <h2 class="contact-title">Ready to transform<br>your <em>space?</em></h2>
+  <p class="contact-desc">Book a free consultation today. We'll visit your space, understand your vision, and share our ideas — no commitment required.</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/919876543210?text=Hi%20Priya%20ji%2C%20interior%20design%20ke%20liye%20free%20consultation%20book%20karni%20thi" class="btn-wa-large" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp pe Book Karo
+    </a>
+    <a href="tel:+919876543210" class="btn-call">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      Seedha Call Karo
+    </a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-info-item">
+      <span class="contact-info-label">Phone</span>
+      <span class="contact-info-value">+91 98765 43210</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Email</span>
+      <span class="contact-info-value">priya@sharmainteriors.com</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Location</span>
+      <span class="contact-info-value">Kolkata, West Bengal</span>
+    </div>
+    <div class="contact-info-item">
+      <span class="contact-info-label">Working Hours</span>
+      <span class="contact-info-value">Mon–Sat, 10am–7pm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <span class="footer-logo">Priya Sharma Interiors</span>
+  <span class="footer-copy">© 2025 Priya Sharma Interiors. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
